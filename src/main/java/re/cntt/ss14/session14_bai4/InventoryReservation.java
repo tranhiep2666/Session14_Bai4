@@ -15,7 +15,10 @@ public class InventoryReservation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long productId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "product_id")
+    private Product product;
+
     private int quantity;
 
     @Enumerated(EnumType.STRING)
@@ -23,9 +26,4 @@ public class InventoryReservation {
 
     private LocalDateTime expiredAt;
 
-    public enum Status {
-        ACTIVE,
-        CONFIRMED,
-        RELEASED
-    }
 }
